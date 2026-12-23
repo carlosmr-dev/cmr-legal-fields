@@ -1,0 +1,32 @@
+msgid ""
+msgstr "Project-Id-Version: cmr-legal-fields 0.1.0\nContent-Type: text/plain; charset=UTF-8\nLanguage: es_ES\nPlural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Address"
+msgstr "Domicilio"
+
+msgid "Domain"
+msgstr "Dominio"
+
+msgid "Email"
+msgstr "Correo"
+
+msgid "Legal details"
+msgstr "Datos legales"
+
+msgid "Legal name"
+msgstr "Titular"
+
+msgid "Missing field"
+msgstr "Falta el dato"
+
+msgid "Only enter public information."
+msgstr "Introduce solo información pública."
+
+msgid "Phone"
+msgstr "Teléfono"
+
+msgid "Saved."
+msgstr "Guardado."
+
+msgid "Tax ID"
+msgstr "NIF"
