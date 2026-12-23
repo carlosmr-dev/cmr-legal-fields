@@ -1,4 +1,4 @@
-=== CMR Legal Fields ===
+=== Legal Text Fields ===
 Contributors: carlosmr96
 Donate link: https://www.paypal.me/carlosmr96/5
 Tags: shortcode, business, contact

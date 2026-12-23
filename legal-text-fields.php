@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: CMR Legal Fields
+ * Plugin Name: Legal Text Fields
  * Description: Reuse business details in reviewed legal pages with shortcodes.
  * Version: 1.0.0
  * Requires at least: 6.0
@@ -9,7 +9,7 @@
  * Author URI: https://carlosmr.com
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: cmr-legal-fields
+ * Text Domain: legal-text-fields
  * Domain Path: /languages
  */
 
@@ -19,11 +19,11 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'init', static function () {
     // Bundled Spanish translations also work in standalone ZIP installs.
-    load_plugin_textdomain( 'cmr-legal-fields', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+    load_plugin_textdomain( 'legal-text-fields', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }, 0 );
 
 function fields() {
-    return array( 'name' => __('Legal name', 'cmr-legal-fields'), 'tax' => __('Tax ID', 'cmr-legal-fields'), 'address' => __('Address', 'cmr-legal-fields'), 'email' => __('Email', 'cmr-legal-fields'), 'phone' => __('Phone', 'cmr-legal-fields'), 'domain' => __('Domain', 'cmr-legal-fields') );
+    return array( 'name' => __('Legal name', 'legal-text-fields'), 'tax' => __('Tax ID', 'legal-text-fields'), 'address' => __('Address', 'legal-text-fields'), 'email' => __('Email', 'legal-text-fields'), 'phone' => __('Phone', 'legal-text-fields'), 'domain' => __('Domain', 'legal-text-fields') );
 }
 
 function allowed() {
@@ -36,14 +36,14 @@ function options() {
 
 add_action( 'admin_menu', static function () {
     if ( ! allowed() ) return;
-    add_options_page( 'CMR Legal Fields', __('Legal details', 'cmr-legal-fields'), 'manage_options', 'cmr-legal-fields', static function () {
+    add_options_page( 'Legal Text Fields', __('Legal details', 'legal-text-fields'), 'manage_options', 'cmr-legal-fields', static function () {
         if ( ! allowed() ) return;
         $o = options();
-        echo '<div class="wrap"><h1>CMR Legal Fields</h1>';
-        if ( isset( $_GET['saved'] ) ) echo '<div class="notice notice-success"><p>' . esc_html( __('Saved.', 'cmr-legal-fields') ) . '</p></div>';
+        echo '<div class="wrap"><h1>Legal Text Fields</h1>';
+        if ( isset( $_GET['saved'] ) ) echo '<div class="notice notice-success"><p>' . esc_html( __('Saved.', 'legal-text-fields') ) . '</p></div>';
         echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="cmr_legal_fields">';
         wp_nonce_field( 'cmr_legal_fields' );
-        echo '<p>' . esc_html( __('Only enter public information.', 'cmr-legal-fields') ) . '</p>';
+        echo '<p>' . esc_html( __('Only enter public information.', 'legal-text-fields') ) . '</p>';
         foreach ( fields() as $key => $label ) {
             echo '<p><label>' . esc_html( $label ) . '<br><input class="regular-text" type="' . ( 'email' === $key ? 'email' : 'text' ) . '" name="' . esc_attr( $key ) . '" value="' . esc_attr( $o[$key] ?? '' ) . '"></label> <code>[cmr_legal field="' . esc_html( $key ) . '"]</code></p>';
         }
@@ -69,6 +69,6 @@ add_shortcode( 'cmr_legal', static function ( $atts ) {
     $key = $atts['field'] ?? 'name';
     if ( ! isset( fields()[$key] ) ) return '';
     $value = options()[$key] ?? '';
-    if ( '' === $value && current_user_can( 'edit_pages' ) ) return esc_html( __('Missing field', 'cmr-legal-fields') . ': ' . fields()[$key] );
+    if ( '' === $value && current_user_can( 'edit_pages' ) ) return esc_html( __('Missing field', 'legal-text-fields') . ': ' . fields()[$key] );
     return esc_html( $value );
 } );
